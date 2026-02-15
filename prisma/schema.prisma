@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ParentAccount {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  name       String
+  password   String
+
+  students   Student[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Student {
+  id                       String                @id @default(cuid())
+  parentId                 String
+  parent                   ParentAccount         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  firstName                String
+  lastName                 String
+  demographics             String?
+  grade                    Int
+  graduationYear           Int
+  strengths                Json
+  timeBudgetHoursPerWeek   Int
+  stressTolerance          Int
+  intendedMajors           String[]
+  testing                  TestingProfile?
+  activities               Activity[]
+  targets                  TargetUniversity[]
+  plans                    AcademicPlanVersion[]
+  scenarios                ScenarioVersion[]
+  createdAt                DateTime              @default(now())
+  updatedAt                DateTime              @updatedAt
+}
+
+model AcademicPlanVersion {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  version    Int
+  isActive   Boolean  @default(true)
+  data       Json
+  createdAt  DateTime @default(now())
+
+  @@unique([studentId, version])
+}
+
+model ScenarioVersion {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  version    Int
+  name       String
+  isActive   Boolean  @default(true)
+  data       Json
+  createdAt  DateTime @default(now())
+}
+
+model Activity {
+  id               String   @id @default(cuid())
+  studentId        String
+  student          Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  name             String
+  category         String
+  hoursPerWeek     Int
+  weeksPerYear     Int
+  level            String
+  role             String
+  continuityYears  Int
+  achievements     String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model TestingProfile {
+  id                String   @id @default(cuid())
+  studentId         String   @unique
+  student           Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  psatScore         Int?
+  satScore          Int?
+  actScore          Int?
+  plannedDate       DateTime?
+  prepHoursPerWeek  Int      @default(0)
+  updatedAt         DateTime @updatedAt
+}
+
+model TargetUniversity {
+  id              String   @id @default(cuid())
+  studentId       String
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  name            String
+  tier            String
+  acceptanceRate  Float?
+  gpaLow          Float?
+  gpaHigh         Float?
+  satLow          Int?
+  satHigh         Int?
+  weightPreset    Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

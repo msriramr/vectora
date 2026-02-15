@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 165 22% 98%;
+  --foreground: 180 30% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 180 30% 10%;
+  --border: 165 16% 88%;
+  --muted: 165 18% 94%;
+  --muted-foreground: 180 12% 36%;
+  --primary: 178 72% 27%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 172 42% 92%;
+  --accent-foreground: 178 72% 24%;
+  --destructive: 356 74% 48%;
+  --radius: 0.9rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-image: radial-gradient(circle at 20% -10%, rgba(33, 173, 164, 0.16), transparent 42%),
+    radial-gradient(circle at 80% 0%, rgba(28, 117, 98, 0.12), transparent 36%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
+}
